@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！ (@request_tv_official) / X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=M+PLUS+Rounded+1c:wght@700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+            cute: ['"M PLUS Rounded 1c"', 'Noto Sans JP', 'sans-serif'],
+          },
+          colors: {
+            req: {
+              mint: '#9BF2E4',
+              mintBright: '#5CE1E6',
+              pink: '#FFD1DF',
+              pinkBright: '#FF9EBB',
+              pinkDeep: '#FF6B9D',
+              teal: '#176B87',
+              dark: '#12485B',
+              cream: '#FFFDFB'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #ffffff;
+      color: #0f1419;
+      overflow-x: hidden;
+    }
+
+    /* ロゴ世界観の白フチステッカー装飾 */
+    .sticker-badge {
+      border: 2px solid #ffffff;
+      box-shadow: 0 2.5px 0 #176B87, 0 4px 10px rgba(23, 107, 135, 0.14);
+    }
+
+    .cute-outline-text {
+      text-shadow:
+        -1.5px -1.5px 0 #ffffff,
+         1.5px -1.5px 0 #ffffff,
+        -1.5px  1.5px 0 #ffffff,
+         1.5px  1.5px 0 #ffffff,
+         0px    2px   0 #176B87;
+    }
+
+    .req-pastel-dots {
+      background-color: #f6fcfb;
+      background-image:
+        radial-gradient(#9BF2E4 1.6px, transparent 1.6px),
+        radial-gradient(#FFD1DF 1.6px, #f6fcfb 1.6px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .req-mint-pink-grad {
+      background: linear-gradient(135deg, #9BF2E4 0%, #E8FCFA 48%, #FFD1DF 100%);
+    }
+
+    .req-pink-mint-grad {
+      background: linear-gradient(135deg, #FFD1DF 0%, #FFF2F6 50%, #9BF2E4 100%);
+    }
+
+    /* スクロールバー調整 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafa;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9BF2E4;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF9EBB;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0f1419] antialiased selection:bg-[#FF9EBB] selection:text-white">
+
+  <!-- 隠しファイル入力（元のPNGファイルへワンクリック差し替え用） -->
+  <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoFileChange(event)">
+
+  <!-- トースト通知エリア -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- PC版 X（旧Twitter）3カラム全体コンテナ -->
+  <div class="max-w-[1280px] mx-auto flex justify-center min-h-screen">
+
+    <!-- =================================================================== -->
+    <!-- 1. 左サイドバー（PC版Xナビゲーション） -->
+    <!-- =================================================================== -->
+    <header class="hidden sm:flex flex-col justify-between sticky top-0 h-screen w-[72px] xl:w-[275px] px-2 xl:px-4 py-3 border-r border-neutral-200 bg-white z-30 flex-shrink-0">
+      <div class="flex flex-col items-center xl:items-start">
+        <!-- X ブランドロゴ -->
+        <a href="#" onclick="resetTimeline(event)" class="w-12 h-12 rounded-full hover:bg-[#9BF2E4]/25 flex items-center justify-center transition mb-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="w-7 h-7 fill-[#0f1419]">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+          </svg>
+        </a>
+
+        <!-- ナビゲーションメニュー -->
+        <nav class="w-full space-y-1">
+          <button onclick="resetTimeline(event)" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-3 rounded-full hover:bg-[#9BF2E4]/20 transition group">
+            <i class="fa-solid fa-house text-xl w-6 text-center text-[#0f1419]"></i>
+            <span class="hidden xl:inline text-[19px] font-normal">ホーム</span>
+          </button>
+
+          <button onclick="focusSearch()" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-3 rounded-full hover:bg-[#9BF2E4]/20 transition group">
+            <i class="fa-solid fa-magnifying-glass text-xl w-6 text-center text-[#0f1419]"></i>
+            <span class="hidden xl:inline text-[19px] font-normal">話題を検索</span>
+          </button>
+
+          <button onclick="openModal('notifications-modal')" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-3 rounded-full hover:bg-[#9BF2E4]/20 transition group relative">
+            <div class="relative w-6 text-center">
+              <i class="fa-regular fa-bell text-xl text-[#0f1419]"></i>
+              <span class="absolute -top-1 -right-1 bg-[#FF6B9D] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">4</span>
+            </div>
+            <span class="hidden xl:inline text-[19px] font-normal">通知</span>
+          </button>
+
+          <button onclick="openModal('dm-modal')" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-3 rounded-full hover:bg-[#FFD1DF]/30 transition group relative">
+            <div class="relative w-6 text-center">
+              <i class="fa-regular fa-envelope text-xl text-[#0f1419]"></i>
+              <span class="absolute -top-1 -right-1 bg-[#5CE1E6] text-[#176B87] text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">2</span>
+            </div>
+            <span class="hidden xl:inline text-[19px] font-normal">メッセージ</span>
+            <span class="hidden xl:inline-block ml-auto text-[10px] font-black bg-[#FFD1DF] text-[#176B87] px-2 py-0.5 rounded-full">企画DM</span>
+          </button>
+
+          <button onclick="switchTab('likes')" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-3 rounded-full hover:bg-[#9BF2E4]/20 transition group">
+            <i class="fa-regular fa-bookmark text-xl w-6 text-center text-[#0f1419]"></i>
+            <span class="hidden xl:inline text-[19px] font-normal">ブックマーク</span>
+          </button>
+
+          <!-- プロフィール（現在表示中） -->
+          <button onclick="resetTimeline(event)" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-3 rounded-full bg-gradient-to-r from-[#9BF2E4]/30 to-[#FFD1DF]/30 transition group">
+            <i class="fa-solid fa-user text-xl w-6 text-center text-[#176B87]"></i>
+            <span class="hidden xl:inline text-[19px] font-extrabold text-[#176B87]">プロフィール</span>
+          </button>
+
+          <button onclick="triggerLogoUpload()" class="w-full flex items-center justify-center xl:justify-start gap-4 px-3 py-2.5 rounded-full hover:bg-[#FFD1DF]/25 transition group" title="お手元のPNGロゴ画像に差し替える">
+            <i class="fa-regular fa-image text-lg w-6 text-center text-[#FF6B9D]"></i>
+            <span class="hidden xl:inline text-[14px] font-bold text-[#176B87]">PNG画像を差し替え</span>
+          </button>
+        </nav>
+
+        <!-- ポストする（企画案を投稿）メインCTAボタン -->
+        <button onclick="openComposeModal()" class="mt-4 w-12 h-12 xl:w-full xl:h-auto xl:py-3.5 xl:px-6 rounded-full bg-[#176B87] hover:bg-[#12485B] text-white font-cute font-black text-base shadow-md transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-feather-pointed text-[#9BF2E4] text-lg"></i>
+          <span class="hidden xl:inline">ポストする（企画案を投稿）</span>
+        </button>
+      </div>
+
+      <!-- 下部：現在のログインアカウント（視聴者＝共同プロデューサー視点） -->
+      <div onclick="openComposeModal()" class="flex items-center justify-center xl:justify-between p-2.5 rounded-full hover:bg-[#9BF2E4]/20 cursor-pointer transition">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#9BF2E4] to-[#FFD1DF] border-2 border-white shadow-2xs flex items-center justify-center font-cute font-black text-sm text-[#176B87] flex-shrink-0">
+            P
+          </div>
+          <div class="hidden xl:block overflow-hidden">
+            <div class="text-xs font-extrabold text-[#0f1419] truncate flex items-center gap-1">
+              視聴者共同P（あなた）
+              <span class="px-1.5 py-0.2 rounded-full bg-[#FFD1DF] text-[#176B87] text-[9px] font-black">共同P</span>
+            </div>
+            <div class="text-xs text-neutral-500 truncate">@co_producer_z</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-ellipsis hidden xl:inline text-neutral-500 text-sm"></i>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 2. 中央メインカラム（PC版X プロフィール＆タイムライン） -->
+    <!-- =================================================================== -->
+    <main class="w-full max-w-[600px] border-r border-neutral-200 bg-white min-h-screen pb-20 sm:pb-10">
+
+      <!-- スティッキー上部ヘッダーバー -->
+      <div class="sticky top-0 bg-white/85 backdrop-blur-md z-20 px-4 py-2 border-b border-neutral-100 flex items-center justify-between">
+        <div class="flex items-center gap-5">
+          <button onclick="resetTimeline(event)" class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-[#0f1419]">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-1">
+              <h1 class="font-extrabold text-base sm:text-[17px] leading-tight text-[#0f1419] truncate max-w-[240px] sm:max-w-[380px]">
+                Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！
+              </h1>
+              <!-- 公式認証バッジ（ティールミント） -->
+              <svg viewBox="0 0 22 22" aria-label="認証済みアカウント" class="w-[18px] h-[18px] text-[#5CE1E6] fill-current flex-shrink-0">
+                <g><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></g>
+              </svg>
+            </div>
+            <div class="text-xs text-neutral-500"><span id="header-post-count">1,284</span>件のポスト</div>
+          </div>
+        </div>
+        <button onclick="triggerLogoUpload()" class="sm:hidden text-[11px] font-bold bg-[#FFD1DF] text-[#176B87] px-2.5 py-1 rounded-full">
+          画像変更
+        </button>
+      </div>
+
+      <!-- プロフィールヘッダーバナー（パステルミント×ベビーピンク背景＋公式ロゴをそのまま配置） -->
+      <div class="relative w-full h-44 sm:h-52 req-mint-pink-grad overflow-hidden border-b border-neutral-200 flex items-center justify-center px-4">
+        <!-- 控えめな背景ドット演出 -->
+        <div class="absolute inset-0 req-pastel-dots opacity-55"></div>
+        <!-- 公式ロゴ画像をそのまま表示 -->
+        <div class="relative z-10 max-w-[330px] sm:max-w-[390px] w-full flex items-center justify-center -mt-3 sm:-mt-2">
+          <img data-logo-img src="" alt="Re:quest 〜見たいがそのまま欲望（ヨク）のまま！〜" class="w-full h-auto max-h-36 sm:max-h-40 object-contain">
+        </div>
+      </div>
+
+      <!-- プロフィール情報セクション -->
+      <div class="px-4 pb-3">
+        <!-- アバターアイコン＆右上アクションボタン行 -->
+        <div class="flex justify-between items-end -mt-14 sm:-mt-16 mb-3 relative z-10">
+          <!-- 丸い白背景のプロフィールアイコン（添付の「Re:quest」公式ロゴを一切のアレンジ・装飾なしでそのまま配置） -->
+          <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-white p-1 shadow-sm border-4 border-white">
+            <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden p-1.5 border border-neutral-100">
+              <img data-logo-img src="" alt="Re:quest 公式プロフィールアイコン" class="w-full h-full object-contain">
+            </div>
+          </div>
+
+          <!-- アクションボタン群（通知ベル・DMボタン・フォロー中ボタン） -->
+          <div class="flex items-center gap-2 pb-1">
+            <button onclick="openModal('notifications-modal')" class="w-9 h-9 rounded-full border border-neutral-300 hover:bg-[#9BF2E4]/25 flex items-center justify-center text-[#176B87] transition" title="通知設定">
+              <i class="fa-regular fa-bell text-sm"></i>
+            </button>
+            <button onclick="openModal('dm-modal')" class="w-9 h-9 rounded-full border border-neutral-300 hover:bg-[#FFD1DF]/40 flex items-center justify-center text-[#176B87] transition" title="企画リクエストDMを送る">
+              <i class="fa-regular fa-envelope text-sm"></i>
+            </button>
+            <button id="follow-btn" onclick="toggleFollow()" class="px-4 py-1.5 rounded-full text-sm font-bold border border-[#5CE1E6] bg-[#9BF2E4]/35 hover:bg-[#FFD1DF]/50 text-[#176B87] transition">
+              フォロー中
+            </button>
+          </div>
+        </div>
+
+        <!-- アカウント名 & @ID -->
+        <div class="mb-2.5">
+          <div class="flex items-center gap-1">
+            <h2 class="font-extrabold text-lg sm:text-xl leading-snug text-[#0f1419]">
+              Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！
+            </h2>
+            <svg viewBox="0 0 22 22" aria-label="認証済みアカウント" class="w-[19px] h-[19px] text-[#5CE1E6] fill-current flex-shrink-0">
+              <g><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></g>
+            </svg>
+          </div>
+          <div class="text-sm text-neutral-500">@request_tv_official</div>
+        </div>
+
+        <!-- 自己紹介文（Bio） -->
+        <div class="text-[14px] leading-relaxed text-[#0f1419] space-y-1 mb-3">
+          <p>あなたの『見たい』がそのまま番組になる！全員参加型バラエティ📺✨</p>
+          <p>視聴者は単なる観客じゃなく<span class="font-bold text-[#176B87] bg-[#FFD1DF]/45 px-1.5 py-0.5 rounded-md">【番組の共同プロデューサー】</span>🎬</p>
+          <p>リプ・引用・DM・特設フォームから届いたリクエストに、<span class="font-bold text-[#176B87] bg-[#9BF2E4]/45 px-1.5 py-0.5 rounded-md">N高グループ生</span>がガチ取材へ向かいます🏫💨</p>
+          <p class="pt-0.5">
+            <button onclick="filterByTag('#リクエスト番組')" class="text-[#176B87] font-bold hover:underline">#リクエスト番組</button>
+            <button onclick="filterByTag('#N高グループ')" class="text-[#176B87] font-bold hover:underline ml-1">#N高グループ</button>
+            <button onclick="filterByTag('#共同P募集中')" class="text-[#FF6B9D] font-bold hover:underline ml-1">#共同P募集中</button>
+          </p>
+        </div>
+
+        <!-- メタ情報（カテゴリ・リンク・開始日） -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-500 mb-3">
+          <span class="flex items-center gap-1">
+            <i class="fa-solid fa-tv text-[#176B87]"></i>
+            <span>テレビ番組・Z世代参加型バラエティ</span>
+          </span>
+          <a href="#special-request-form" onclick="scrollToQuickForm(event)" class="flex items-center gap-1 text-[#176B87] font-bold hover:underline">
+            <i class="fa-solid fa-link text-[#FF6B9D]"></i>
+            <span>https://forms.example.com/request-tv</span>
+          </a>
+          <span class="flex items-center gap-1">
+            <i class="fa-regular fa-calendar"></i>
+            <span>2026年4月からXを利用しています</span>
+          </span>
+        </div>
+
+        <!-- フォロー中 / フォロワー数 -->
+        <div class="flex items-center gap-5 text-sm">
+          <span class="hover:underline cursor-pointer">
+            <strong class="font-extrabold text-[#0f1419]">148</strong> <span class="text-neutral-500">フォロー中</span>
+          </span>
+          <span class="hover:underline cursor-pointer">
+            <strong class="font-extrabold text-[#0f1419]">3.4万</strong> <span class="text-neutral-500">フォロワー</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- タブ切り替え（「ポスト」「返信」「ハイライト」「メディア」「いいね」） -->
+      <div class="flex border-b border-neutral-200 overflow-x-auto">
+        <button id="tab-posts" onclick="switchTab('posts')" class="flex-1 min-w-[76px] py-3.5 text-sm font-bold text-[#0f1419] hover:bg-neutral-50 relative transition">
+          ポスト
+          <span class="tab-indicator absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-full bg-[#176B87]"></span>
+        </button>
+        <button id="tab-replies" onclick="switchTab('replies')" class="flex-1 min-w-[76px] py-3.5 text-sm font-medium text-neutral-500 hover:bg-neutral-50 relative transition">
+          返信
+          <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-full bg-[#176B87]"></span>
+        </button>
+        <button id="tab-highlights" onclick="switchTab('highlights')" class="flex-1 min-w-[88px] py-3.5 text-sm font-medium text-neutral-500 hover:bg-neutral-50 relative transition">
+          ハイライト
+          <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full bg-[#176B87]"></span>
+        </button>
+        <button id="tab-media" onclick="switchTab('media')" class="flex-1 min-w-[84px] py-3.5 text-sm font-medium text-neutral-500 hover:bg-neutral-50 relative transition">
+          メディア
+          <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-full bg-[#176B87]"></span>
+        </button>
+        <button id="tab-likes" onclick="switchTab('likes')" class="flex-1 min-w-[76px] py-3.5 text-sm font-medium text-neutral-500 hover:bg-neutral-50 relative transition">
+          いいね
+          <span class="tab-indicator hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-1 rounded-full bg-[#176B87]"></span>
+        </button>
+      </div>
+
+      <!-- 検索フィルタ表示バー（フィルタ時のみ表示） -->
+      <div id="filter-banner" class="hidden px-4 py-2.5 bg-[#9BF2E4]/25 border-b border-[#5CE1E6] flex items-center justify-between text-xs">
+        <span class="font-bold text-[#176B87]">絞り込み中：<strong id="filter-label"></strong></span>
+        <button onclick="resetTimeline()" class="px-2.5 py-1 rounded-full bg-white text-[#176B87] font-bold border border-[#176B87]/20 hover:bg-[#FFD1DF]/40">
+          すべて表示に戻す
+        </button>
+      </div>
+
+      <!-- タイムライン投稿フィード -->
+      <section id="timeline-feed" class="divide-y divide-neutral-200">
+        <!-- JSで動的に描画 -->
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 3. 右サイドバー（検索バー・いまどうしてる？・クイック企画リクエスト送信フォーム） -->
+    <!-- =================================================================== -->
+    <aside class="hidden lg:flex flex-col gap-4 w-[350px] px-6 py-2.5 sticky top-0 h-screen overflow-y-auto flex-shrink-0">
+      
+      <!-- 検索バー -->
+      <div class="sticky top-0 bg-white pt-1 pb-2 z-10">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+          <input id="x-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="検索（例：N高グループ、投票、採用）" class="w-full pl-11 pr-4 py-2.5 rounded-full bg-neutral-100 border border-transparent focus:bg-white focus:border-[#5CE1E6] focus:outline-none text-sm transition">
+        </div>
+      </div>
+
+      <!-- 「いまどうしてる？（トレンド）」枠 -->
+      <div class="rounded-2xl border border-neutral-200 bg-[#FFFDFB] overflow-hidden">
+        <div class="px-4 py-3 border-b border-neutral-100 flex items-center justify-between">
+          <h2 class="font-extrabold text-base text-[#0f1419]">いまどうしてる？</h2>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#9BF2E4]/50 text-[#176B87]">日本のトレンド</span>
+        </div>
+
+        <div class="divide-y divide-neutral-100">
+          <!-- トレンド1位 -->
+          <button onclick="filterByTag('#リクエスト番組')" class="w-full px-4 py-3 text-left hover:bg-[#9BF2E4]/15 transition block">
+            <div class="flex items-center justify-between text-xs text-neutral-500">
+              <span>1 · テレビ番組・トレンド</span>
+              <span class="text-[10px] font-black bg-[#FFD1DF] text-[#176B87] px-2 py-0.5 rounded-full">🔥 1位</span>
+            </div>
+            <div class="font-extrabold text-sm text-[#176B87] mt-0.5">#リクエスト番組</div>
+            <div class="text-xs text-neutral-500 mt-0.5">1.8万件のポスト</div>
+          </button>
+
+          <!-- トレンド2 -->
+          <button onclick="filterByTag('N高グループ')" class="w-full px-4 py-3 text-left hover:bg-[#9BF2E4]/15 transition block">
+            <div class="text-xs text-neutral-500">2 · Z世代・トレンド</div>
+            <div class="font-extrabold text-sm text-[#0f1419] mt-0.5">N高グループ生</div>
+            <div class="text-xs text-neutral-500 mt-0.5">9,420件のポスト</div>
+          </button>
+
+          <!-- トレンド3 -->
+          <button onclick="filterByTag('共同プロデューサー')" class="w-full px-4 py-3 text-left hover:bg-[#9BF2E4]/15 transition block">
+            <div class="text-xs text-neutral-500">3 · エンタメ・トレンド</div>
+            <div class="font-extrabold text-sm text-[#0f1419] mt-0.5">共同プロデューサー</div>
+            <div class="text-xs text-neutral-500 mt-0.5">5,180件のポスト</div>
+          </button>
+
+          <!-- トレンド4 -->
+          <button onclick="filterByTag('見たいがそのまま欲望のまま')" class="w-full px-4 py-3 text-left hover:bg-[#9BF2E4]/15 transition block">
+            <div class="text-xs text-neutral-500">4 · バラエティ・トレンド</div>
+            <div class="font-extrabold text-sm text-[#0f1419] mt-0.5">見たいがそのまま欲望のまま</div>
+            <div class="text-xs text-neutral-500 mt-0.5">3,890件のポスト</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- クイック企画リクエスト送信フォーム（特設フォーム連動） -->
+      <div id="special-request-form" class="rounded-2xl req-pastel-dots border-2 border-[#5CE1E6] p-4 shadow-xs">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FFD1DF] text-[#176B87] text-[10px] font-black border border-white">
+            📺 特設フォーム連動
+          </span>
+          <span class="text-[11px] font-black text-[#176B87]">✦ Re:quest</span>
+        </div>
+        <h3 class="font-cute font-black text-base text-[#176B87] leading-snug mb-1">
+          クイック企画リクエスト送信フォーム
+        </h3>
+        <p class="text-[11px] text-neutral-600 mb-3 leading-relaxed">
+          タイトル・ジャンル・N高生へのミッションを送ると、即座にタイムラインに新しい募集/採用検討ポストとして反映されます✨
+        </p>
+
+        <form onsubmit="submitQuickRequestPost(event)" class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#176B87] mb-1">共同P名（あなたのID）</label>
+            <input id="quick-author" type="text" value="@co_producer_z" placeholder="例：@yume_jk2" class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#9BF2E4] rounded-xl focus:outline-none focus:border-[#176B87]" required>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#176B87] mb-1">企画ジャンル</label>
+            <select id="quick-genre" class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#9BF2E4] rounded-xl focus:outline-none focus:border-[#176B87] font-bold text-[#176B87]">
+              <option value="🏫 学校・ローカル伝説調査">🏫 学校・ローカル伝説調査</option>
+              <option value="🍜 放課後コスパグルメ検証">🍜 放課後コスパグルメ検証</option>
+              <option value="🔥 ガチ検証・無茶振りチャレンジ">🔥 ガチ検証・無茶振りチャレンジ</option>
+              <option value="💖 青春サプライズ応援">💖 青春サプライズ応援</option>
+              <option value="💻 ネット・SNS都市伝説追跡">💻 ネット・SNS都市伝説追跡</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#176B87] mb-1">企画タイトル</label>
+            <input id="quick-title" type="text" placeholder="例：渋谷の1000円自販機だけで1日生活できるか検証！" class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#FFD1DF] rounded-xl focus:outline-none focus:border-[#176B87]" required>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-[#176B87] mb-1">N高生へのミッション（取材内容）</label>
+            <textarea id="quick-mission" rows="2" placeholder="N高生リポーターに現地でやってほしい調査・検証ミッションを書いてね！" class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#FFD1DF] rounded-xl focus:outline-none focus:border-[#176B87]" required></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#176B87] hover:bg-[#12485B] text-white font-cute font-black text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-paper-plane text-[#9BF2E4]"></i> タイムラインに企画を投稿する！
+          </button>
+        </form>
+      </div>
+
+      <div class="text-[11px] text-neutral-400 px-2 leading-relaxed">
+        © 2026 Re:quest（リクエスト）制作委員会 / Z世代全員参加型バラエティ デモUI
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- モバイル用ボトムナビゲーション -->
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 h-12 bg-white border-t border-neutral-200 flex items-center justify-around z-30 text-[#0f1419]">
+    <button onclick="resetTimeline(event)" class="text-lg p-2"><i class="fa-solid fa-house"></i></button>
+    <button onclick="openModal('dm-modal')" class="text-lg p-2"><i class="fa-regular fa-envelope"></i></button>
+    <button onclick="openComposeModal()" class="w-9 h-9 rounded-full bg-[#176B87] text-white flex items-center justify-center shadow-xs"><i class="fa-solid fa-feather-pointed text-sm"></i></button>
+    <button onclick="openModal('notifications-modal')" class="text-lg p-2"><i class="fa-regular fa-bell"></i></button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- モーダル群 -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. ポスト作成・リプライ（企画提案）モーダル -->
+  <div id="compose-modal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-start justify-center pt-12 sm:pt-20 p-4" onclick="closeModalOnBackdrop(event, 'compose-modal')">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-[#9BF2E4]">
+      <div class="px-4 py-3 border-b border-neutral-100 flex items-center justify-between">
+        <button onclick="closeModal('compose-modal')" class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="compose-modal-badge" class="text-xs font-black px-3 py-1 rounded-full bg-[#FFD1DF] text-[#176B87]">
+          共同Pとして企画リクエストを投稿
+        </span>
+      </div>
+
+      <!-- リプライ先表示（リプライモード時のみ表示） -->
+      <div id="reply-target-box" class="hidden px-4 pt-3 pb-1 bg-[#9BF2E4]/15 border-b border-[#9BF2E4]/40 text-xs text-neutral-600">
+        <span class="font-bold text-[#176B87]">@request_tv_official</span> への返信（企画提案）：
+        <p id="reply-target-preview" class="text-neutral-800 font-medium mt-0.5 line-clamp-2"></p>
+      </div>
+
+      <form onsubmit="submitComposePost(event)" class="p-4">
+        <div class="flex gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#9BF2E4] to-[#FFD1DF] flex items-center justify-center font-cute font-black text-sm text-[#176B87] flex-shrink-0">
+            P
+          </div>
+          <div class="flex-1">
+            <textarea id="compose-textarea" rows="4" placeholder="あなたの『見たい』をそのまま書いてね！例：N高生が深夜のドンキで予算3000円アイデア対決してほしい！ #リクエスト番組" class="w-full text-sm resize-none focus:outline-none placeholder:text-neutral-400 leading-relaxed" required></textarea>
+            
+            <div class="flex flex-wrap gap-1.5 mt-2 mb-3">
+              <button type="button" onclick="appendTagToCompose('#リクエスト番組')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#9BF2E4]/35 text-[#176B87] hover:bg-[#9BF2E4]/60">+ #リクエスト番組</button>
+              <button type="button" onclick="appendTagToCompose('#N高グループ')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFD1DF]/45 text-[#176B87] hover:bg-[#FFD1DF]/75">+ #N高グループ</button>
+              <button type="button" onclick="appendTagToCompose('N高生に取材してほしい！')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700 hover:bg-neutral-200">+ N高生に取材してほしい！</button>
+            </div>
+
+            <div class="pt-3 border-t border-neutral-100 flex items-center justify-between">
+              <div class="flex items-center gap-3 text-[#176B87] text-sm">
+                <span title="共同プロデューサー枠"><i class="fa-solid fa-clapperboard"></i></span>
+                <span title="Z世代参加型"><i class="fa-solid fa-wand-magic-sparkles text-[#FF6B9D]"></i></span>
+                <span class="text-xs font-bold text-neutral-500">全員が返信できます</span>
+              </div>
+              <button type="submit" id="compose-submit-btn" class="px-5 py-2 rounded-full bg-[#176B87] hover:bg-[#12485B] text-white text-xs font-cute font-black transition">
+                ポストする
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. 企画リクエストDMモーダル -->
+  <div id="dm-modal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'dm-modal')">
+    <div class="bg-white rounded-3xl max-w-xl w-full h-[500px] max-h-[85vh] overflow-hidden shadow-2xl flex flex-col border-2 border-[#5CE1E6]">
+      <div class="px-4 py-3 border-b border-neutral-200 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white border border-neutral-200 p-0.5 flex items-center justify-center overflow-hidden">
+            <img data-logo-img src="" alt="Re:quest" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-[#0f1419] flex items-center gap-1">
+              Re:quest（リクエスト）【公式】
+              <i class="fa-solid fa-circle-check text-[#5CE1E6] text-[11px]"></i>
+            </div>
+            <div class="text-[11px] text-neutral-500">@request_tv_official · 企画お便りDM受付中</div>
+          </div>
+        </div>
+        <button onclick="closeModal('dm-modal')" class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="dm-messages" class="flex-1 overflow-y-auto p-4 space-y-3 req-pastel-dots">
+        <div class="flex items-end gap-2 max-w-[85%]">
+          <div class="w-7 h-7 rounded-full bg-white border border-neutral-200 p-0.5 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <img data-logo-img src="" alt="Re:quest" class="w-full h-full object-contain">
+          </div>
+          <div class="bg-white border border-[#9BF2E4] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs leading-relaxed text-[#0f1419] shadow-2xs">
+            やっほー！共同プロデューサーさん💌✨<br>
+            『Re:quest』公式DM窓口です！番組でやってほしい企画・N高生に行ってほしい取材先があれば気軽にメッセージ送ってね！
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="sendDM(event)" class="p-3 border-t border-neutral-200 flex items-center gap-2 bg-white">
+        <input id="dm-input" type="text" placeholder="新しいメッセージを作成（企画アイデア・お便り）" class="flex-1 text-xs bg-neutral-100 rounded-full px-4 py-2.5 focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#5CE1E6]" required>
+        <button type="submit" class="w-9 h-9 rounded-full bg-[#176B87] hover:bg-[#12485B] text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 通知モーダル -->
+  <div id="notifications-modal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'notifications-modal')">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl p-5 border-2 border-[#FFD1DF]">
+      <div class="flex items-center justify-between border-b border-neutral-100 pb-3 mb-3">
+        <h3 class="font-extrabold text-sm text-[#0f1419]">通知（共同プロデューサー動向）</h3>
+        <button onclick="closeModal('notifications-modal')" class="text-neutral-500 hover:text-neutral-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#9BF2E4]/20">
+          <i class="fa-solid fa-retweet text-[#2BB3A3] text-base mt-0.5"></i>
+          <div>
+            <p><strong class="text-[#176B87]">@mio_2008</strong> さんがあなたの企画募集ポストを引用リポストしました：「自分の案が採用されてN高生がロケ行ってくれたの最高すぎる😭」</p>
+            <span class="text-[10px] text-neutral-400">8分前</span>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-[#FFD1DF]/25">
+          <i class="fa-solid fa-heart text-[#FF6B9D] text-base mt-0.5"></i>
+          <div>
+            <p><strong class="text-[#176B87]">@haru_n_high</strong> さんと他142人が「視聴者投票アンケート」に投票しました</p>
+            <span class="text-[10px] text-neutral-400">24分前</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JavaScript ロジック -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 添付された公式ロゴ『Re:quest 〜見たいがそのまま欲望（ヨク）のまま！〜』を
+     * 忠実に再現した高精細インラインSVGデータURI
+     * （パステルミント「Re:」・パステルピンク「quest」・ディープティール縁取り・白フチステッカー・
+     *   吹き出しハート・リプレイ＆メールアイコン・通知ベルスマホ・サブタイトル）
+     */
+    function buildExactRequestLogoDataURI() {
+      const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <filter id="stickerShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#176B87" flood-opacity="0.22"/>
+    </filter>
+    <linearGradient id="mintGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9F8EE"/>
+      <stop offset="100%" stop-color="#8AECE0"/>
+    </linearGradient>
+    <linearGradient id="pinkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE0EA"/>
+      <stop offset="100%" stop-color="#FFC2D6"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#stickerShadow)">
+    <!-- 左上：ミント矢印カーブ -->
+    <path d="M90 120 Q85 65 165 65" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <path d="M90 120 Q85 65 165 65" fill="none" stroke="#8AECE0" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="78,116 102,116 90,136" fill="#8AECE0" stroke="#FFFFFF" stroke-width="3"/>
+
+    <!-- 上部：ミント吹き出し -->
+    <g transform="translate(215, 22)">
+      <rect x="0" y="0" width="88" height="58" rx="18" fill="#8AECE0" stroke="#FFFFFF" stroke-width="6"/>
+      <polygon points="24,56 36,72 46,56" fill="#8AECE0" stroke="#FFFFFF" stroke-width="4"/>
+      <line x1="22" y1="20" x2="66" y2="20" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <line x1="22" y1="30" x2="66" y2="30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <line x1="22" y1="40" x2="50" y2="40" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 上部中央：リプレイ＋メール吹き出し -->
+    <g transform="translate(425, 42)">
+      <rect x="0" y="0" width="136" height="68" rx="34" fill="#E8FCFA" stroke="#FFFFFF" stroke-width="7"/>
+      <rect x="4" y="4" width="128" height="60" rx="30" fill="none" stroke="#176B87" stroke-width="3.5"/>
+      <circle cx="44" cy="34" r="18" fill="#9BF2E4" stroke="#176B87" stroke-width="3.5"/>
+      <polygon points="40,26 53,34 40,42" fill="#176B87"/>
+      <rect x="74" y="21" width="38" height="26" rx="5" fill="#FFD1DF" stroke="#FF6B9D" stroke-width="3"/>
+      <polyline points="75,23 93,36 111,23" fill="none" stroke="#FF6B9D" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- 右上：ミント3点リーダー吹き出し -->
+    <g transform="translate(595, 46)">
+      <rect x="0" y="0" width="76" height="48" rx="16" fill="#9BF2E4" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="24" cy="24" r="4" fill="#FFFFFF"/>
+      <circle cx="38" cy="24" r="4" fill="#FFFFFF"/>
+      <circle cx="52" cy="24" r="4" fill="#FFFFFF"/>
+    </g>
+
+    <!-- 右端：スマホ＆いいね吹き出し -->
+    <g transform="translate(765, 22) rotate(12)">
+      <rect x="0" y="0" width="66" height="104" rx="14" fill="#E6FCF9" stroke="#FFFFFF" stroke-width="6"/>
+      <rect x="4" y="4" width="58" height="96" rx="10" fill="none" stroke="#176B87" stroke-width="3.5"/>
+      <rect x="11" y="15" width="44" height="68" rx="4" fill="#9BF2E4"/>
+      <circle cx="33" cy="91" r="4" fill="#176B87"/>
+    </g>
+    <g transform="translate(868, 86)">
+      <rect x="0" y="0" width="64" height="48" rx="14" fill="#FFD1DF" stroke="#FFFFFF" stroke-width="5"/>
+      <text x="32" y="32" text-anchor="middle" font-size="22" fill="#FFFFFF">👍</text>
+    </g>
+
+    <!-- 左端：ハート吹き出し＆矢印吹き出し -->
+    <g transform="translate(46, 138)">
+      <rect x="0" y="0" width="74" height="54" rx="16" fill="#FFD1DF" stroke="#FFFFFF" stroke-width="5"/>
+      <text x="37" y="36" text-anchor="middle" font-size="24" fill="#FFFFFF">♥</text>
+    </g>
+    <g transform="translate(48, 248) rotate(-8)">
+      <rect x="0" y="0" width="76" height="54" rx="16" fill="#9BF2E4" stroke="#FFFFFF" stroke-width="5"/>
+      <text x="38" y="36" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">➔</text>
+    </g>
+
+    <!-- 右下：通知ベルスマホ -->
+    <g transform="translate(835, 232) rotate(16)">
+      <rect x="0" y="0" width="68" height="102" rx="14" fill="#FFFFFF" stroke="#176B87" stroke-width="4"/>
+      <rect x="10" y="14" width="48" height="68" rx="4" fill="#E0FBF7" stroke="#176B87" stroke-width="2.5"/>
+      <text x="34" y="56" text-anchor="middle" font-size="24">🔔</text>
+    </g>
+
+    <!-- キラキラ装飾 -->
+    <text x="370" y="65" font-size="30" fill="#9BF2E4" stroke="#FFFFFF" stroke-width="2">✦</text>
+    <text x="720" y="62" font-size="28" fill="#5CE1E6" stroke="#FFFFFF" stroke-width="2">✦</text>
+    <text x="80" y="232" font-size="26" fill="#5CE1E6">✦</text>
+    <text x="815" y="336" font-size="26" fill="#FF9EBB">✦</text>
+
+    <!-- メインロゴ文字「Re:」 -->
+    <g font-family="'M PLUS Rounded 1c', 'Arial Rounded MT Bold', sans-serif" font-weight="900" font-size="168">
+      <text x="135" y="246" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="round" fill="#FFFFFF">Re:</text>
+      <text x="135" y="246" stroke="#176B87" stroke-width="14" stroke-linejoin="round" fill="#176B87">Re:</text>
+      <text x="135" y="246" fill="url(#mintGrad)">Re:</text>
+    </g>
+
+    <!-- メインロゴ文字「quest」 -->
+    <g font-family="'M PLUS Rounded 1c', 'Arial Rounded MT Bold', sans-serif" font-weight="900" font-size="162">
+      <text x="392" y="246" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="round" fill="#FFFFFF">quest</text>
+      <text x="392" y="246" stroke="#176B87" stroke-width="14" stroke-linejoin="round" fill="#176B87">quest</text>
+      <text x="392" y="246" fill="url(#pinkGrad)">quest</text>
+    </g>
+
+    <!-- サブタイトル「見たいがそのまま欲望（ヨク）のまま！」 -->
+    <g font-family="'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif" font-weight="900" font-size="34" text-anchor="middle">
+      <text x="485" y="302" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" fill="#FFFFFF">見たいがそのまま欲望(ヨク)のまま！</text>
+      <text x="485" y="302" stroke="#176B87" stroke-width="7" stroke-linejoin="round" fill="#176B87">見たいがそのまま欲望(ヨク)のまま！</text>
+      <text x="485" y="302" fill="#FFFFFF">
+        <tspan fill="#9BF2E4">見たいがそのまま</tspan><tspan fill="#FFD1DF">欲望(ヨク)のまま！</tspan>
+      </text>
+    </g>
+
+    <!-- 下部波線装飾 -->
+    <path d="M165 326 Q190 316 215 326 T265 326 T315 326 T365 326 T415 326 T465 326" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <path d="M165 326 Q190 316 215 326 T265 326 T315 326 T365 326 T415 326 T465 326" fill="none" stroke="#5CE1E6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="490" y="317" width="150" height="14" rx="7" fill="#FFD1DF" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="655" y="317" width="130" height="14" rx="7" fill="#FFD1DF" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+</svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    let currentLogoSrc = buildExactRequestLogoDataURI();
+
+    function applyLogoToAllElements(src) {
+      currentLogoSrc = src;
+      document.querySelectorAll('img[data-logo-img]').forEach(img => {
+        img.src = src;
+      });
+    }
+
+    function triggerLogoUpload() {
+      document.getElementById('logo-file-input').click();
+    }
+
+    function handleLogoFileChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        applyLogoToAllElements(evt.target.result);
+        renderTimeline();
+        showToast('選択したロゴ画像をそのままプロフィールアイコン＆ヘッダーに反映しました！✨', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // X タイムライン投稿データ
+    // =========================================================================
+    let posts = [
+      {
+        id: 1,
+        isPinned: true,
+        isHighlight: true,
+        hasMedia: true,
+        authorName: 'Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！',
+        authorHandle: '@request_tv_official',
+        verified: true,
+        time: '固定',
+        text: '📺【番組コンセプト＆企画大募集】\n\nあなたの『見たい』がそのまま番組になる！全員参加型バラエティ『Re:quest』🎉\n\n視聴者は単なる観客じゃなく【番組の共同プロデューサー】🎬\nこのポストに「リプ」or「引用」で企画リクエストを送ると、N高グループ生が全国へガチ取材へ向かいます🏫💨\n\n#リクエスト番組 #N高グループ #共同P募集中',
+        mediaCard: {
+          bg: 'req-mint-pink-grad',
+          badge: '🚨 企画リクエスト大募集',
+          badgeColor: 'bg-[#FF9EBB] text-[#176B87]',
+          kicker: 'ALL-PARTICIPATION VARIETY // Re:quest',
+          title: 'キミの『見たい』を\nそのまま番組化！\nリプ＆引用で企画応募🎬',
+          sub: '採用された企画はエンドロールに共同Pとしてクレジット掲載✨'
+        },
+        replies: 418,
+        reposts: 1290,
+        reposted: false,
+        likes: 4820,
+        liked: false,
+        views: '14.2万',
+        replyList: [
+          { user: 'ゆめ（共同P）', handle: '@yume_z08', text: 'N高生が学校の「謎のローカル校則」を全国比較する企画見たいです！🏫✨' },
+          { user: 'はるき', handle: '@haruki_07', text: '放課後30分で駅近ワンコイン神グルメ何軒ハシゴできるか検証してほしい🍜' }
+        ]
+      },
+      {
+        id: 2,
+        isPinned: false,
+        isHighlight: true,
+        hasMedia: false,
+        authorName: 'Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！',
+        authorHandle: '@request_tv_official',
+        verified: true,
+        time: '2時間',
+        text: '🗳️【緊急！視聴者プロデューサー投票アンケート】\n\n次回特番でN高グループ生リポーター陣に突撃してほしいロケ企画を、みんなの投票で今夜22時に決定します🔥\n\n見たい企画をタップして投票してね👇（理由のリプも企画会議で読み上げます！）\n\n#リクエスト番組 #共同プロデューサー #N高グループ生',
+        poll: {
+          totalVotes: 6420,
+          userVotedIndex: null,
+          remainingText: '残り 6時間 · 共同P投票受付中',
+          options: [
+            { label: '① 深夜3時の巨大市場にN高生が潜入バイト体験🐟', votes: 2180 },
+            { label: '② 原宿でZ世代100人に聞く「今ガチで推してるもの」調査💖', votes: 1940 },
+            { label: '③ N高生が1日でミニゲーム開発→街の人に遊んでもらう🎮', votes: 1420 },
+            { label: '④ 全国の「10円〜100円で買える謎自販機」徹底調査🥤', votes: 880 }
+          ]
+        },
+        replies: 286,
+        reposts: 840,
+        reposted: false,
+        likes: 3150,
+        liked: true,
+        views: '8.9万',
+        replyList: [
+          { user: 'みお（採用P）', handle: '@mio_2008', text: '③のN高生1日ゲーム開発ロケめちゃくちゃ見たい！クリエイター感あって最高！' }
+        ]
+      },
+      {
+        id: 3,
+        isPinned: false,
+        isHighlight: true,
+        hasMedia: false,
+        authorName: 'Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！',
+        authorHandle: '@request_tv_official',
+        verified: true,
+        time: '5時間',
+        text: '🎉【共同P企画 採用決定報告】\n\n視聴者プロデューサー @mio_2008 さんから引用リポストで届いた企画が正式採用されました！！👏✨\n\n今週土曜23:30〜放送＆TVer配信で、N高生3人が下北沢〜渋谷のワンコイン神グルメに挑みます🍜💨\n\n#リクエスト番組 #企画採用 #見たいがそのまま欲望のまま',
+        quoteTweet: {
+          author: 'みお（共同P）',
+          handle: '@mio_2008',
+          time: '2日前',
+          text: '放課後30分で行ける！駅近コスパ最強グルメをN高生がガチ検証する企画やってほしいです🙏学生のお財布に優しい神店知りたい！ #リクエスト番組'
+        },
+        replies: 142,
+        reposts: 620,
+        reposted: true,
+        likes: 3890,
+        liked: false,
+        views: '9.4万',
+        replyList: []
+      },
+      {
+        id: 4,
+        isPinned: false,
+        isHighlight: false,
+        hasMedia: true,
+        authorName: 'Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！',
+        authorHandle: '@request_tv_official',
+        verified: true,
+        time: '1日前',
+        text: '🏫💨【N高グループ生 ロケ速報レポ】\n\n視聴者P発案「現役高校生がガチで作る文化祭の裏側密着」の撮影が先ほど完了しました🎥✨\n\n同世代リポーターだからこそ撮れたリアルな青春の熱量と舞台裏が満載！放送をお楽しみに😭💖\n\n#N高グループ #共同プロデューサー #リクエスト番組',
+        mediaCard: {
+          bg: 'req-pink-mint-grad',
+          badge: '🎥 N高生ロケ速報',
+          badgeColor: 'bg-[#9BF2E4] text-[#176B87]',
+          kicker: 'ON-LOCATION REPORT // N高グループ取材班',
+          title: '文化祭の舞台裏に\nN高生カメラが密着！\n撮影完了速報📸',
+          sub: '発案共同P：@hinata_music さんリクエスト企画'
+        },
+        replies: 94,
+        reposts: 412,
+        reposted: false,
+        likes: 2740,
+        liked: false,
+        views: '6.1万',
+        replyList: []
+      }
+    ];
+
+    let activeTab = 'posts';
+    let searchFilter = '';
+    let replyingToPostId = null;
+    let isFollowing = true;
+
+    // 初期化
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLogoToAllElements(currentLogoSrc);
+      renderTimeline();
+    });
+
+    // =========================================================================
+    // タイムライン描画
+    // =========================================================================
+    function renderTimeline() {
+      const feed = document.getElementById('timeline-feed');
+      feed.innerHTML = '';
+
+      const filtered = posts.filter(post => {
+        if (activeTab === 'replies' && (!post.replyList || post.replyList.length === 0)) return false;
+        if (activeTab === 'highlights' && !post.isHighlight) return false;
+        if (activeTab === 'media' && !post.hasMedia) return false;
+        if (activeTab === 'likes' && !post.liked) return false;
+
+        if (searchFilter) {
+          const target = (
+            post.text +
+            (post.mediaCard ? post.mediaCard.title + post.mediaCard.sub : '') +
+            (post.quoteTweet ? post.quoteTweet.text + post.quoteTweet.author : '') +
+            (post.poll ? post.poll.options.map(o => o.label).join(' ') : '')
+          ).toLowerCase();
+          if (!target.includes(searchFilter.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `
+          <div class="py-16 px-6 text-center space-y-2">
+            <div class="text-3xl">📺</div>
+            <div class="font-extrabold text-sm text-[#176B87]">該当するポストがありません</div>
+            <p class="text-xs text-neutral-500">右側の「クイック企画リクエスト送信フォーム」から新しい企画を投稿してみよう！</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(post => {
+        const article = document.createElement('article');
+        article.className = 'px-4 py-3.5 hover:bg-neutral-50/80 transition';
+
+        // 固定ポストバッジ
+        const pinnedHeader = post.isPinned ? `
+          <div class="flex items-center gap-2 text-xs font-bold text-neutral-500 mb-1.5 pl-7">
+            <i class="fa-solid fa-thumbtack text-[#176B87] text-[11px]"></i>
+            <span>固定</span>
+          </div>
+        ` : '';
+
+        // ユーザー投稿（共同P）か公式ポストかでアバターを切り替え
+        const avatarHtml = post.isUserPost
+          ? `<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#9BF2E4] to-[#FFD1DF] border border-white shadow-2xs flex items-center justify-center font-cute font-black text-sm text-[#176B87] flex-shrink-0">P</div>`
+          : `<div class="w-10 h-10 rounded-full bg-white border border-neutral-200 p-0.5 flex items-center justify-center overflow-hidden flex-shrink-0">
+               <img src="${currentLogoSrc}" alt="Re:quest" class="w-full h-full object-contain">
+             </div>`;
+
+        const verifiedBadge = post.verified ? `
+          <svg viewBox="0 0 22 22" class="w-4 h-4 text-[#5CE1E6] fill-current flex-shrink-0">
+            <g><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></g>
+          </svg>
+        ` : `<span class="px-1.5 py-0.2 rounded-full bg-[#FFD1DF] text-[#176B87] text-[10px] font-black">共同P</span>`;
+
+        // メディアカード（写真カード風デザイン）
+        let mediaHtml = '';
+        if (post.mediaCard) {
+          mediaHtml = `
+            <div class="mt-3 rounded-2xl overflow-hidden border-2 border-[#9BF2E4] ${post.mediaCard.bg} p-4 sm:p-5 relative shadow-2xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-3 py-0.5 rounded-full text-[11px] font-black sticker-badge ${post.mediaCard.badgeColor}">
+                  ${escapeHtml(post.mediaCard.badge)}
+                </span>
+                <div class="bg-white rounded-xl px-2 py-0.5 border border-white shadow-2xs w-24">
+                  <img src="${currentLogoSrc}" alt="Re:quest" class="w-full h-auto object-contain">
+                </div>
+              </div>
+              <div class="text-[10px] font-black tracking-wider uppercase text-[#176B87]/80 mb-1">
+                ${escapeHtml(post.mediaCard.kicker)}
+              </div>
+              <h3 class="font-cute font-black text-lg sm:text-xl leading-snug whitespace-pre-line cute-outline-text text-[#176B87]">
+                ${escapeHtml(post.mediaCard.title)}
+              </h3>
+              <p class="mt-2.5 text-xs font-bold text-[#176B87] bg-white/90 rounded-xl px-3 py-1.5 inline-block border border-white">
+                ${escapeHtml(post.mediaCard.sub)}
+              </p>
+            </div>
+          `;
+        }
+
+        // 視聴者投票アンケート（4択Poll）
+        let pollHtml = '';
+        if (post.poll) {
+          const total = post.poll.options.reduce((acc, opt) => acc + opt.votes, 0);
+          const hasVoted = post.poll.userVotedIndex !== null;
+
+          const optionsHtml = post.poll.options.map((opt, idx) => {
+            const pct = total > 0 ? Math.round((opt.votes / total) * 100) : 0;
+            const isSelected = post.poll.userVotedIndex === idx;
+            const barColor = isSelected ? 'bg-[#FF9EBB]/55' : 'bg-[#9BF2E4]/50';
+            const borderStyle = isSelected ? 'border-[#FF6B9D] ring-1 ring-[#FF6B9D]' : 'border-[#5CE1E6]/70 hover:border-[#176B87]';
+
+            return `
+              <button type="button" onclick="votePoll(${post.id}, ${idx})" class="w-full relative overflow-hidden rounded-xl border ${borderStyle} bg-white px-3.5 py-2.5 text-left transition flex items-center justify-between gap-2 group">
+                <div class="absolute inset-y-0 left-0 ${barColor} transition-all duration-500" style="width: ${pct}%"></div>
+                <span class="relative z-10 text-xs sm:text-[13px] font-bold text-[#0f1419] flex items-center gap-1.5">
+                  ${escapeHtml(opt.label)}
+                  ${isSelected ? '<i class="fa-solid fa-circle-check text-[#FF6B9D]"></i>' : ''}
+                </span>
+                <span class="relative z-10 text-xs font-black text-[#176B87] flex-shrink-0">
+                  ${pct}%
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          pollHtml = `
+            <div class="mt-3 p-3.5 rounded-2xl bg-[#FFFDFB] border-2 border-[#9BF2E4] space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-black text-[#176B87] mb-1">
+                <span>🗳️ 共同プロデューサーリアルタイム投票（クリックで投票！）</span>
+                <span>${hasVoted ? '投票済み✨' : 'タップして参加'}</span>
+              </div>
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+              <div class="pt-1 text-xs text-neutral-500 font-medium">
+                ${total.toLocaleString()}票 · ${escapeHtml(post.poll.remainingText)}
+              </div>
+            </div>
+          `;
+        }
+
+        // 引用リポスト（共同P採用報告など）
+        let quoteHtml = '';
+        if (post.quoteTweet) {
+          quoteHtml = `
+            <div class="mt-3 rounded-2xl border border-neutral-300 bg-[#FFFDFB] p-3 hover:bg-[#FFD1DF]/15 transition">
+              <div class="flex items-center gap-1.5 text-xs mb-1">
+                <span class="w-5 h-5 rounded-full bg-[#FFD1DF] text-[#176B87] font-black text-[10px] flex items-center justify-center">P</span>
+                <strong class="font-bold text-[#0f1419]">${escapeHtml(post.quoteTweet.author)}</strong>
+                <span class="text-neutral-500">${escapeHtml(post.quoteTweet.handle)} · ${escapeHtml(post.quoteTweet.time)}</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#0f1419] leading-relaxed">
+                ${escapeHtml(post.quoteTweet.text)}
+              </p>
+            </div>
+          `;
+        }
+
+        // ぶら下がりリプライ表示（ユーザーが返信を追加した場合など）
+        let repliesThreadHtml = '';
+        if (post.replyList && post.replyList.length > 0) {
+          const items = post.replyList.slice(-2).map(r => `
+            <div class="flex items-start gap-2 text-xs bg-[#9BF2E4]/15 rounded-xl px-3 py-2 border border-[#9BF2E4]/40">
+              <span class="font-black text-[#176B87] flex-shrink-0">${escapeHtml(r.user)} (${escapeHtml(r.handle)})：</span>
+              <span class="text-[#0f1419]">${escapeHtml(r.text)}</span>
+            </div>
+          `).join('');
+          repliesThreadHtml = `<div class="mt-2.5 space-y-1.5">${items}</div>`;
+        }
+
+        article.innerHTML = `
+          ${pinnedHeader}
+          <div class="flex gap-3">
+            ${avatarHtml}
+            <div class="flex-1 min-w-0">
+              <!-- 投稿者ヘッダー行 -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 min-w-0 text-sm">
+                  <span class="font-extrabold text-[#0f1419] truncate">${escapeHtml(post.authorName)}</span>
+                  ${verifiedBadge}
+                  <span class="text-neutral-500 text-xs truncate">${escapeHtml(post.authorHandle)}</span>
+                  <span class="text-neutral-400 text-xs flex-shrink-0">· ${escapeHtml(post.time)}</span>
+                </div>
+                <button onclick="openReplyModal(${post.id})" class="text-neutral-400 hover:text-[#176B87] p-1" title="企画リプライを送る">
+                  <i class="fa-solid fa-ellipsis text-xs"></i>
+                </button>
+              </div>
+
+              <!-- 本文 -->
+              <div class="mt-1 text-[14px] sm:text-[15px] leading-relaxed text-[#0f1419] whitespace-pre-line break-words">
+                ${formatPostText(post.text)}
+              </div>
+
+              ${mediaHtml}
+              ${pollHtml}
+              ${quoteHtml}
+              ${repliesThreadHtml}
+
+              <!-- X アクションバー（リプライ・リポスト・いいね・インプレッション・共有） -->
+              <div class="mt-3 flex items-center justify-between max-w-[460px] text-neutral-500 text-xs">
+                <!-- リプライ（企画提案） -->
+                <button onclick="openReplyModal(${post.id})" class="flex items-center gap-1.5 hover:text-[#176B87] group transition" title="リプライで企画提案">
+                  <span class="w-8 h-8 rounded-full group-hover:bg-[#9BF2E4]/35 flex items-center justify-center transition">
+                    <i class="fa-regular fa-comment text-sm"></i>
+                  </span>
+                  <span>${post.replies.toLocaleString()}</span>
+                </button>
+
+                <!-- リポスト -->
+                <button onclick="toggleRepost(${post.id})" class="flex items-center gap-1.5 ${post.reposted ? 'text-[#2BB3A3] font-bold' : 'hover:text-[#2BB3A3]'} group transition" title="リポストで拡散">
+                  <span class="w-8 h-8 rounded-full group-hover:bg-[#9BF2E4]/35 flex items-center justify-center transition">
+                    <i class="fa-solid fa-retweet text-sm"></i>
+                  </span>
+                  <span>${post.reposts.toLocaleString()}</span>
+                </button>
+
+                <!-- いいね -->
+                <button onclick="toggleLike(${post.id})" class="flex items-center gap-1.5 ${post.liked ? 'text-[#FF6B9D] font-bold' : 'hover:text-[#FF6B9D]'} group transition" title="いいね">
+                  <span class="w-8 h-8 rounded-full group-hover:bg-[#FFD1DF]/45 flex items-center justify-center transition">
+                    <i class="${post.liked ? 'fa-solid' : 'fa-regular'} fa-heart text-sm"></i>
+                  </span>
+                  <span>${post.likes.toLocaleString()}</span>
+                </button>
+
+                <!-- インプレッション表示 -->
+                <div class="flex items-center gap-1.5 text-neutral-500" title="表示回数（インプレッション）">
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-chart-simple text-sm"></i>
+                  </span>
+                  <span>${escapeHtml(post.views)}</span>
+                </div>
+
+                <!-- 共有 -->
+                <button onclick="showToast('ポストのリンクをコピーしました！共同P仲間へシェアしよう✦', 'info')" class="w-8 h-8 rounded-full hover:bg-[#9BF2E4]/35 hover:text-[#176B87] flex items-center justify-center transition" title="リンクを共有">
+                  <i class="fa-solid fa-arrow-up-from-bracket text-sm"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        feed.appendChild(article);
+      });
+    }
+
+    // ハッシュタグと@メンションをティール色でハイライト表示
+    function formatPostText(raw) {
+      const escaped = escapeHtml(raw);
+      return escaped.replace(/(#[^\s\n#]+|@[a-zA-Z0-9_]+)/g, '<span class="text-[#176B87] font-bold">$1</span>');
+    }
+
+    // =========================================================================
+    // インタラクティブ操作関数（投票・いいね・リポスト・投稿・フォーム連動）
+    // =========================================================================
+    function votePoll(postId, optionIndex) {
+      const post = posts.find(p => p.id === postId);
+      if (!post || !post.poll) return;
+
+      if (post.poll.userVotedIndex !== null) {
+        // すでに投票済みの場合は票を移動
+        const prevIdx = post.poll.userVotedIndex;
+        if (prevIdx === optionIndex) return;
+        post.poll.options[prevIdx].votes = Math.max(0, post.poll.options[prevIdx].votes - 1);
+      }
+
+      post.poll.options[optionIndex].votes += 1;
+      post.poll.userVotedIndex = optionIndex;
+      renderTimeline();
+      showToast(`「${post.poll.options[optionIndex].label}」に投票しました！リアルタイム集計に反映されました🗳️`, 'success');
+    }
+
+    function toggleLike(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderTimeline();
+    }
+
+    function toggleRepost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      post.reposted = !post.reposted;
+      post.reposts += post.reposted ? 1 : -1;
+      renderTimeline();
+      if (post.reposted) {
+        showToast('リポストしました！共同プロデューサーの輪が広がっています✨', 'success');
+      }
+    }
+
+    function toggleFollow() {
+      const btn = document.getElementById('follow-btn');
+      isFollowing = !isFollowing;
+      if (isFollowing) {
+        btn.textContent = 'フォロー中';
+        btn.className = 'px-4 py-1.5 rounded-full text-sm font-bold border border-[#5CE1E6] bg-[#9BF2E4]/35 hover:bg-[#FFD1DF]/50 text-[#176B87] transition';
+        showToast('Re:quest（リクエスト）【公式】をフォローしました！', 'success');
+      } else {
+        btn.textContent = 'フォローする';
+        btn.className = 'px-4 py-1.5 rounded-full text-sm font-bold bg-[#176B87] hover:bg-[#12485B] text-white transition';
+        showToast('フォローを解除しました', 'info');
+      }
+    }
+
+    // タブ切り替え
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ['posts', 'replies', 'highlights', 'media', 'likes'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const indicator = btn.querySelector('.tab-indicator');
+        if (t === tabName) {
+          btn.classList.remove('text-neutral-500', 'font-medium');
+          btn.classList.add('text-[#0f1419]', 'font-bold');
+          indicator.classList.remove('hidden');
+        } else {
+          btn.classList.add('text-neutral-500', 'font-medium');
+          btn.classList.remove('text-[#0f1419]', 'font-bold');
+          indicator.classList.add('hidden');
+        }
+      });
+      renderTimeline();
+    }
+
+    // 検索・トレンドフィルタ
+    function handleSearchInput(val) {
+      searchFilter = val.trim();
+      updateFilterBanner();
+      renderTimeline();
+    }
+
+    function filterByTag(tag) {
+      searchFilter = tag;
+      const input = document.getElementById('x-search-input');
+      if (input) input.value = tag;
+      updateFilterBanner();
+      renderTimeline();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateFilterBanner() {
+      const banner = document.getElementById('filter-banner');
+      const label = document.getElementById('filter-label');
+      if (searchFilter) {
+        label.textContent = searchFilter;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function resetTimeline(e) {
+      if (e) e.preventDefault();
+      searchFilter = '';
+      const input = document.getElementById('x-search-input');
+      if (input) input.value = '';
+      updateFilterBanner();
+      switchTab('posts');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function focusSearch() {
+      const input = document.getElementById('x-search-input');
+      if (input) {
+        input.focus();
+      } else {
+        showToast('画面上部の検索またはトレンドから絞り込みできます🔍', 'info');
+      }
+    }
+
+    function scrollToQuickForm(e) {
+      if (e) e.preventDefault();
+      const formEl = document.getElementById('special-request-form');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('quick-title').focus();
+      } else {
+        openComposeModal();
+      }
+    }
+
+    // 右サイドバー「クイック企画リクエスト送信フォーム」からの即座タイムライン反映
+    function submitQuickRequestPost(e) {
+      e.preventDefault();
+      const author = document.getElementById('quick-author').value.trim() || '@co_producer_z';
+      const genre = document.getElementById('quick-genre').value;
+      const title = document.getElementById('quick-title').value.trim();
+      const mission = document.getElementById('quick-mission').value.trim();
+
+      const newPost = {
+        id: Date.now(),
+        isPinned: false,
+        isHighlight: true,
+        hasMedia: true,
+        authorName: 'Re:quest（リクエスト）【公式】見たいがそのまま欲望のまま！',
+        authorHandle: '@request_tv_official',
+        verified: true,
+        time: 'たった今',
+        text: `🆕【特設フォーム新着！採用検討中P案】\n\n共同プロデューサー（${author} さん）から熱い企画リクエストが届きました！💌✨\n\nジャンル：${genre}\n企画名：「${title}」\n\nN高生にこのミッションに挑んでほしいと思ったら「いいね♥」＆「リポスト」で応援してね！👇\n\n#リクエスト番組 #N高グループ #共同P募集中`,
+        mediaCard: {
+          bg: 'req-mint-pink-grad',
+          badge: '✨ 採用検討中P案',
+          badgeColor: 'bg-[#FFD1DF] text-[#176B87]',
+          kicker: `NEW RE:QUEST BY ${author}`,
+          title: `「${title}」`,
+          sub: `ミッション：${mission}`
+        },
+        replies: 1,
+        reposts: 1,
+        reposted: false,
+        likes: 1,
+        liked: true,
+        views: '128',
+        replyList: [
+          { user: '共同P（発案者）', handle: author, text: `N高生リポーターのみなさん、よろしくお願いします！🔥` }
+        ]
+      };
+
+      // 固定ポストの直後に挿入
+      const pinnedIdx = posts.findIndex(p => p.isPinned);
+      if (pinnedIdx !== -1) {
+        posts.splice(pinnedIdx + 1, 0, newPost);
+      } else {
+        posts.unshift(newPost);
+      }
+
+      document.getElementById('quick-title').value = '';
+      document.getElementById('quick-mission').value = '';
+      switchTab('posts');
+      showToast(`企画「${title}」がタイムラインに新しい募集/採用検討ポストとして反映されました！🎉`, 'success');
+    }
+
+    // ポスト作成・リプライモーダル制御
+    function openComposeModal() {
+      replyingToPostId = null;
+      document.getElementById('compose-modal-badge').textContent = '共同Pとして企画リクエストを投稿';
+      document.getElementById('compose-submit-btn').textContent = 'ポストする';
+      document.getElementById('reply-target-box').classList.add('hidden');
+      document.getElementById('compose-textarea').value = '';
+      openModal('compose-modal');
+      setTimeout(() => document.getElementById('compose-textarea').focus(), 50);
+    }
+
+    function openReplyModal(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      replyingToPostId = postId;
+      document.getElementById('compose-modal-badge').textContent = '企画リクエストをリプライ返信';
+      document.getElementById('compose-submit-btn').textContent = '返信する';
+      document.getElementById('reply-target-preview').textContent = post.text;
+      document.getElementById('reply-target-box').classList.remove('hidden');
+      document.getElementById('compose-textarea').value = '';
+      openModal('compose-modal');
+      setTimeout(() => document.getElementById('compose-textarea').focus(), 50);
+    }
+
+    function appendTagToCompose(tag) {
+      const ta = document.getElementById('compose-textarea');
+      ta.value = (ta.value ? ta.value + ' ' : '') + tag;
+      ta.focus();
+    }
+
+    function submitComposePost(e) {
+      e.preventDefault();
+      const text = document.getElementById('compose-textarea').value.trim();
+      if (!text) return;
+
+      if (replyingToPostId !== null) {
+        const target = posts.find(p => p.id === replyingToPostId);
+        if (target) {
+          target.replies += 1;
+          target.replyList.push({
+            user: '視聴者共同P（あなた）',
+            handle: '@co_producer_z',
+            text: text
+          });
+        }
+        closeModal('compose-modal');
+        renderTimeline();
+        showToast('公式ポストへ企画リプライを送信しました！💌', 'success');
+      } else {
+        const userPost = {
+          id: Date.now(),
+          isPinned: false,
+          isHighlight: false,
+          hasMedia: false,
+          isUserPost: true,
+          authorName: '視聴者共同P（あなた）',
+          authorHandle: '@co_producer_z',
+          verified: false,
+          time: 'たった今',
+          text: text,
+          replies: 0,
+          reposts: 0,
+          reposted: false,
+          likes: 1,
+          liked: true,
+          views: '42',
+          replyList: []
+        };
+        const pinnedIdx = posts.findIndex(p => p.isPinned);
+        posts.splice(pinnedIdx + 1, 0, userPost);
+        closeModal('compose-modal');
+        switchTab('posts');
+        showToast('共同Pとして企画リクエストをポストしました！✨', 'success');
+      }
+    }
+
+    // DM送信
+    function sendDM(e) {
+      e.preventDefault();
+      const input = document.getElementById('dm-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('dm-messages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'flex justify-end';
+      userMsg.innerHTML = `
+        <div class="bg-[#176B87] text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs max-w-[80%] leading-relaxed">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      list.appendChild(userMsg);
+      input.value = '';
+      list.scrollTop = list.scrollHeight;
+
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'flex items-end gap-2 max-w-[85%]';
+        botMsg.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-white border border-neutral-200 p-0.5 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <img src="${currentLogoSrc}" alt="Re:quest" class="w-full h-full object-contain">
+          </div>
+          <div class="bg-white border border-[#FFD1DF] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs leading-relaxed text-[#0f1419] shadow-2xs">
+            お便りDMありがとうございます！💌 N高グループ生出演陣＆スタッフの企画会議リストに追加しました🎬
+          </div>
+        `;
+        list.appendChild(botMsg);
+        list.scrollTop = list.scrollHeight;
+      }, 500);
+    }
+
+    // モーダル・トーストユーティリティ
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'success' ? 'border-[#5CE1E6]' : 'border-[#FF9EBB]';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white border-2 ${borderClass} shadow-xl text-xs font-bold text-[#176B87] max-w-sm transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid fa-sparkles text-[#FF6B9D]"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
